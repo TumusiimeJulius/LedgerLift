@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import agent
 from app.core.config import settings
+from app.database.init_db import initialize_database
 
 from app.api import (
     auth,
@@ -63,12 +64,16 @@ app.include_router(payments.router, prefix=API_PREFIX, tags=["Payments"])
 app.include_router(system_settings.router, prefix=f"{API_PREFIX}/system-settings", tags=["System Settings"])
 app.include_router(agent.router, prefix=f"{API_PREFIX}/agent", tags=["Autonomous Agent"])
 
-# AI Financial Assistant
 app.include_router(
     financial_assistant.router,
     prefix=f"{API_PREFIX}/financial-assistant",
     tags=["AI Financial Assistant"],
 )
+
+
+@app.on_event("startup")
+def startup_event():
+    initialize_database()
 
 
 @app.get("/", tags=["Health"])

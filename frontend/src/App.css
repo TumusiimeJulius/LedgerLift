@@ -1,0 +1,32 @@
+/* LedgerLift application styles */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+::selection {
+  background: #bfdbfe;
+  color: #1e3a8a;
+}

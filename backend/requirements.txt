@@ -12,3 +12,4 @@ httpx
 pytest
 cohere
 sib-api-v3-sdk==7.6.0
+pypdf
